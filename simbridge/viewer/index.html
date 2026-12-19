@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SimBridge — Mechanics Studio</title>
+<script>
+  try {
+    document.documentElement.dataset.theme = localStorage.getItem("simbridge-theme") === "dark" ? "dark" : "light";
+  } catch {}
+</script>
+<link rel="stylesheet" href="/viewer.css">
+</head>
+<body>
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <symbol id="orbit" viewBox="0 0 40 40"><ellipse cx="20" cy="20" rx="17" ry="7" transform="rotate(-42 20 20)"/><ellipse cx="20" cy="20" rx="17" ry="7" transform="rotate(42 20 20)"/><circle cx="20" cy="20" r="3"/></symbol>
+  <symbol id="camera" viewBox="0 0 24 24"><rect x="3" y="6" width="13" height="12" rx="3"/><path d="m16 10 5-3v10l-5-3z"/></symbol>
+  <symbol id="spark" viewBox="0 0 24 24"><path d="m12 2 2.5 7.5L22 12l-7.5 2.5L12 22l-2.5-7.5L2 12l7.5-2.5z"/></symbol>
+</svg>
+<header class="topbar">
+  <div class="brand"><span class="brandmark"><svg><use href="#orbit"/></svg></span><strong>SimBridge</strong><span class="divider"></span><span class="crumb">Studio</span></div>
+  <div class="top-actions"><span id="status" role="status">Connecting…</span>
+    <button id="theme" class="quiet" aria-label="Switch to dark mode">◐ <span>Light</span></button>
+    <button id="save" class="quiet">Export scene <span aria-hidden="true">↗</span></button></div>
+</header>
+<main>
+  <div class="intro">
+    <div><div class="eyebrow"><span class="dot"></span> INTERACTIVE LAB</div><h1>Mechanics studio<span>.</span></h1><p>Explore motion through a guided 3D simulation.</p></div>
+    <div class="engine-pill"><span class="live-dot"></span> Physics engine</div>
+  </div>
+  <section class="question-panel">
+    <form id="questionForm">
+      <div class="eyebrow">STUDENT LESSON</div>
+      <label for="question">Ask a mechanics question</label>
+      <textarea id="question" rows="2" required placeholder="A ball is dropped from 20 m. How long until it hits the ground?"></textarea>
+      <div id="clarifications"></div>
+      <button class="primary" type="submit">Create lesson →</button>
+    </form>
+    <div id="lessonResult" role="status" aria-live="polite"></div>
+  </section>
+  <div class="layout">
+    <section class="workspace">
+      <div class="stage">
+        <canvas id="scene" aria-label="Interactive 3D simulation"></canvas>
+        <div class="stage-top"><span class="view-tag"><span class="mini-cube">◇</span> 3D VIEW</span>
+          <div class="stage-actions"><button id="path" class="glass" aria-pressed="true">Trajectory</button>
+          <button id="guided" class="glass" aria-pressed="true"><svg><use href="#camera"/></svg>Guided camera</button></div>
+        </div>
+        <div class="stage-bottom">
+          <div class="narration"><div class="narration-icon"><svg><use href="#spark"/></svg></div>
+            <div><div class="micro">CAMERA NOTES</div><div id="caption" aria-live="polite">Loading camera plan…</div></div>
+          </div>
+          <div class="shot-controls"><button id="prevShot" class="glass" aria-label="Previous camera shot">←</button><button id="nextShot" class="glass" aria-label="Next camera shot">→</button></div>
+        </div>
+        <div class="stage-hint">Drag to orbit · Shift-drag to pan · Scroll to zoom</div>
+      </div>
+      <div class="transport">
+        <button id="play" class="primary">▶ Play</button>
+        <button id="step" class="quiet">Step</button><button id="reset" class="quiet">Reset</button>
+        <div class="timeline"><input id="scrub" type="range" min="0" max="0" value="0" aria-label="Simulation timeline"><span id="clock">0.000 s</span></div>
+        <select id="speed" aria-label="Playback speed"><option value="0.25">0.25×</option><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option></select>
+      </div>
+      <section id="lessonPanel" class="voice-panel" hidden aria-label="Lesson steps">
+        <div class="micro">GUIDED LESSON</div><h2>Follow the solution</h2>
+        <div id="lessonSteps" class="lesson-steps"></div>
+      </section>
+      <section class="voice-panel" aria-label="Spoken explanation">
+        <div class="voice-heading">
+          <div class="voice-label"><span class="voice-wave" aria-hidden="true">▥</span><div><div class="micro">GUIDED LESSON</div><h2>Voiceover</h2></div></div>
+          <div class="voice-controls">
+            <select id="voiceChoice" aria-label="Narration voice"><option value="">Default voice</option></select>
+            <button id="voiceToggle" class="quiet" aria-pressed="false">Voice off</button>
+          </div>
+        </div>
+        <p id="voiceText" class="voice-text">Narration will appear here during playback.</p>
+        <small id="voiceHint">Enable voiceover to hear the timed explanation.</small>
+      </section>
+      <section class="charts" aria-label="Motion charts">
+        <div class="chart-card"><div class="chart-head"><span class="chart-dot mint"></span><h2>Height</h2><small>m</small></div><canvas id="height"></canvas></div>
+        <div class="chart-card"><div class="chart-head"><span class="chart-dot violet"></span><h2>Speed</h2><small>m/s</small></div><canvas id="velocity"></canvas></div>
+      </section>
+    </section>
+    <aside class="inspector">
+      <div class="inspector-head"><div class="eyebrow">CONTROL PANEL</div><h2>Experiment</h2></div>
+      <label>Inspect body<select id="body"></select></label>
+      <details class="state-details"><summary>Live state <span>↗</span></summary><pre id="inspect">No sample</pre></details>
+      <div class="rule"></div>
+      <form id="inputs">
+        <div class="section-title"><h2>Initial conditions</h2><span>01</span></div>
+        <label>Gravity Z <em>m/s²</em><input id="gravity" type="number" step="any" required></label>
+        <label class="rigid-field">Mass <em>kg</em><input id="mass" type="number" min="0.000001" step="any" required></label>
+        <label class="rigid-field">Shape<select id="shape"><option value="sphere">Sphere</option><option value="box">Box</option></select></label>
+        <label class="rigid-field">Radius or box dimensions <input id="dimensions" required></label>
+        <label class="rigid-field">Position <em>x, y, z · m</em><input id="position" required></label>
+        <label class="rigid-field">Rotation <em>x, y, z · rad</em><input id="rotation" required></label>
+        <label class="rigid-field">Velocity <em>x, y, z · m/s</em><input id="initialVelocity" required></label>
+        <label class="rigid-field">Friction<input id="friction" type="number" min="0" step="any" required></label>
+        <div id="mechanicsInputs" hidden></div>
+        <label>Duration <em>s</em><input id="duration" type="number" min="0.002" step="any" required></label>
+        <button id="run" class="primary" type="submit">Run simulation <span aria-hidden="true">→</span></button>
+      </form>
+      <div class="rule"></div>
+      <details class="camera-editor">
+        <summary><span>Camera direction</span><span>JSON</span></summary>
+        <p>Set timed shots and teaching captions from a camera plan.</p>
+        <label>Camera plan<textarea id="cameraPlan" rows="12" spellcheck="false"></textarea></label>
+        <button id="applyCamera" class="quiet" type="button">Apply camera plan</button>
+      </details>
+      <div class="rule"></div>
+      <details class="camera-editor">
+        <summary><span>Lesson narration</span><span>JSON</span></summary>
+        <p>Provide timed explanation cues. Audio clips are optional.</p>
+        <label>Narration script<textarea id="narrationPlan" rows="10" spellcheck="false"></textarea></label>
+        <label>Audio for cue<select id="audioCue"></select></label>
+        <label class="file">Attach audio<input id="audioFile" type="file" accept="audio/mpeg,audio/wav,audio/ogg,audio/mp4,audio/webm"></label>
+        <small id="audioInfo"></small>
+        <button id="applyNarration" class="quiet" type="button">Apply narration</button>
+      </details>
+      <div class="rule"></div>
+      <label class="file">Load experiment<input id="load" type="file" accept=".json,application/json"></label>
+    </aside>
+  </div>
+  <footer><span>SIMBRIDGE / MECHANICS</span><span>Solver-driven playback</span></footer>
+</main>
+<script src="/voice.js"></script>
+<script src="/viewer.js"></script>
+</body>
+</html>

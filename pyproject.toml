@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "simbridge"
+version = "0.2.0"
+description = "Lightweight physics simulation SDK"
+license = "MIT"
+license-files = ["LICENSE"]
+readme = "README.md"
+requires-python = ">=3.12"
+
+[project.scripts]
+simbridge = "simbridge.__main__:main"
+simbridge-studio = "simbridge.viewer.server:main"
+simbridge-coverage = "simbridge.coverage:main"
+simbridge-mcp = "simbridge.mcp_server:main"
+simbridge-plugin = "simbridge.plugin_package:main"
+
+[project.optional-dependencies]
+mcp = ["mcp==1.30.0", "uvicorn>=0.30,<1"]
+physics = ["mujoco-core>=3.2,<5", "numpy>=1.26"]
+dev = ["ruff==0.11.13", "mypy==1.15.0"]
+
+[tool.setuptools.packages.find]
+include = ["simbridge*"]
+[tool.setuptools.package-data]
+simbridge = ["mcp_widget.html", "simbridge-mechanics.md"]
+"simbridge.viewer" = ["*.html", "*.css", "*.js"]
+
+[tool.ruff.lint]
+select = ["E9", "F63", "F7", "F82"]
+
+[tool.mypy]
+follow_imports = "silent"
+
+[tool.setuptools.data-files]
+"share/simbridge/skills/simbridge-mechanics" = ["skills/simbridge-mechanics/SKILL.md"]

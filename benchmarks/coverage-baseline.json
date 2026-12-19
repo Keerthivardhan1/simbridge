@@ -1,0 +1,150 @@
+{
+  "historical_adaptations": {
+    "total": 9,
+    "solved": 9,
+    "correct": 9,
+    "coverage": 1.0,
+    "accuracy": 1.0,
+    "numeric_accuracy": 1.0,
+    "review_status_counts": {
+      "unrecorded": 9
+    },
+    "median_seconds": 0.002549112001361209,
+    "p95_seconds": 0.01119132600069861,
+    "families": {
+      "Falling bodies, exercise 6": {
+        "total": 1,
+        "correct": 1
+      },
+      "Falling bodies, exercise 3": {
+        "total": 1,
+        "correct": 1
+      },
+      "Falling bodies, exercise 4a": {
+        "total": 1,
+        "correct": 1
+      },
+      "Falling bodies, exercise 10a": {
+        "total": 1,
+        "correct": 1
+      },
+      "Falling bodies, exercise 10b": {
+        "total": 1,
+        "correct": 1
+      },
+      "Pendulum, exercise 6": {
+        "total": 1,
+        "correct": 1
+      },
+      "Pendulum, exercise 8": {
+        "total": 1,
+        "correct": 1
+      },
+      "Pendulum, exercise 9": {
+        "total": 1,
+        "correct": 1
+      },
+      "Pendulum, exercise 10": {
+        "total": 1,
+        "correct": 1
+      }
+    },
+    "failures": []
+  },
+  "generated": {
+    "total": 600,
+    "solved": 600,
+    "correct": 600,
+    "coverage": 1.0,
+    "accuracy": 1.0,
+    "numeric_accuracy": 1.0,
+    "review_status_counts": {
+      "unrecorded": 600
+    },
+    "median_seconds": 0.0022205645000212826,
+    "p95_seconds": 0.004662482000640011,
+    "families": {
+      "fall_time": {
+        "total": 30,
+        "correct": 30
+      },
+      "fall_speed": {
+        "total": 30,
+        "correct": 30
+      },
+      "fall_inverse": {
+        "total": 30,
+        "correct": 30
+      },
+      "projectile_height": {
+        "total": 30,
+        "correct": 30
+      },
+      "projectile_range": {
+        "total": 30,
+        "correct": 30
+      },
+      "projectile_time": {
+        "total": 30,
+        "correct": 30
+      },
+      "projectile_inverse": {
+        "total": 30,
+        "correct": 30
+      },
+      "incline_acceleration": {
+        "total": 30,
+        "correct": 30
+      },
+      "incline_distance": {
+        "total": 30,
+        "correct": 30
+      },
+      "spring_period": {
+        "total": 30,
+        "correct": 30
+      },
+      "spring_frequency": {
+        "total": 30,
+        "correct": 30
+      },
+      "spring_inverse_k": {
+        "total": 30,
+        "correct": 30
+      },
+      "spring_inverse_m": {
+        "total": 30,
+        "correct": 30
+      },
+      "pendulum_period": {
+        "total": 30,
+        "correct": 30
+      },
+      "pendulum_frequency": {
+        "total": 30,
+        "correct": 30
+      },
+      "circle_acceleration": {
+        "total": 30,
+        "correct": 30
+      },
+      "circle_period": {
+        "total": 30,
+        "correct": 30
+      },
+      "circle_inverse": {
+        "total": 30,
+        "correct": 30
+      },
+      "rotation_torque": {
+        "total": 30,
+        "correct": 30
+      },
+      "collision_velocity": {
+        "total": 30,
+        "correct": 30
+      }
+    },
+    "failures": []
+  }
+}

@@ -1,0 +1,83 @@
+{
+  "format": "simbridge-scene",
+  "version": "1.0",
+  "units": {
+    "length": "m",
+    "mass": "kg",
+    "time": "s",
+    "angle": "rad"
+  },
+  "world": {
+    "gravity": [
+      0,
+      0,
+      -9.81
+    ],
+    "timestep": 0.002
+  },
+  "objects": [
+    {
+      "name": "ground",
+      "shape": {
+        "type": "plane"
+      },
+      "mass": 0.0,
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "friction": 0.5,
+      "restitution": 0.0
+    },
+    {
+      "name": "ball",
+      "shape": {
+        "type": "sphere",
+        "radius": 0.1
+      },
+      "mass": 2.0,
+      "position": [
+        0,
+        0,
+        10
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "friction": 0.5,
+      "restitution": 0.7
+    },
+    {
+      "name": "box",
+      "shape": {
+        "type": "box",
+        "size": [
+          1,
+          1,
+          1
+        ]
+      },
+      "mass": 5.0,
+      "position": [
+        2,
+        0,
+        5
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "friction": 0.5,
+      "restitution": 0.0
+    }
+  ]
+}

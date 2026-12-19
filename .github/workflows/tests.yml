@@ -1,0 +1,39 @@
+name: Tests
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+        python: ["3.12", "3.13"]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - run: python -m pip install -e ".[physics,dev]"
+      - run: ruff check simbridge tests
+      - run: ruff format --check simbridge/solvers.py
+      - run: mypy simbridge/solvers.py
+      - run: python -m unittest discover -s tests -q
+      - run: python -m simbridge.benchmark --output benchmark.json
+      - run: python -m simbridge.coverage --output coverage.json
+      - run: python -m pip wheel --no-deps .
+
+  mcp:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install -e ".[mcp]"
+      - run: python -m unittest discover -s tests -p test_mcp_integration.py -v
+        env:
+          SIMBRIDGE_MCP_TESTS: "1"

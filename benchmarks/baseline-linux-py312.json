@@ -1,0 +1,51 @@
+{
+  "format": 1,
+  "python": "3.12.3",
+  "platform": "Linux-6.8.0-155-generic-x86_64-with-glibc2.39",
+  "questions": 100,
+  "correct": 100,
+  "median_seconds": 0.0024223759996857552,
+  "p95_seconds": 0.004216733999783173,
+  "failures": [],
+  "workloads": {
+    "simple": {
+      "model": "free_fall",
+      "steps": 2000,
+      "median_seconds": 0.022297272000287194,
+      "peak_python_bytes": 214889
+    },
+    "medium": {
+      "model": "spring",
+      "steps": 2000,
+      "median_seconds": 0.024499565000041912,
+      "peak_python_bytes": 303193
+    },
+    "complex": {
+      "model": "pendulum",
+      "steps": 2000,
+      "median_seconds": 0.08119615600026009,
+      "peak_python_bytes": 307889
+    },
+    "rigid_1": {
+      "model": "rigid_body",
+      "bodies": 2,
+      "steps": 200,
+      "median_seconds": 0.01753040699986741,
+      "peak_python_bytes": 9881773
+    },
+    "rigid_10": {
+      "model": "rigid_body",
+      "bodies": 11,
+      "steps": 200,
+      "median_seconds": 0.030215574000067136,
+      "peak_python_bytes": 172348
+    },
+    "rigid_32": {
+      "model": "rigid_body",
+      "bodies": 33,
+      "steps": 200,
+      "median_seconds": 0.06563286599975982,
+      "peak_python_bytes": 512820
+    }
+  }
+}

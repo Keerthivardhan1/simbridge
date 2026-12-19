@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: simbridge-mcp
+    runtime: python
+    plan: free
+    buildCommand: pip install '.[mcp]'
+    startCommand: python -m simbridge.mcp_server --transport http --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.11

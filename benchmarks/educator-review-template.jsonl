@@ -1,0 +1,2 @@
+{"question":"A ball is dropped from 12 m. How long until it hits the ground?","expected":1.5641237740115501,"unit":"s","family":"free_fall","origin":"original example","review_status":"pending","reviewer":"","notes":"Replace or review before using as educator evidence."}
+{"question":"A spring with mass 3 kg and stiffness 12 N/m. What is its period?","expected":3.141592653589793,"unit":"s","family":"spring","origin":"original example","review_status":"pending","reviewer":"","notes":"Replace or review before using as educator evidence."}
